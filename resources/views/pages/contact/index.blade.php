@@ -70,6 +70,16 @@
                         </div>
                     @endif
 
+                    @if($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     @if(session('error'))
                         <div class="alert alert-danger">
                             {{ session('error') }}
@@ -81,20 +91,20 @@
                         @csrf
                         <div class="row gy-4">
                             <div class="col-md-6">
-                                <input type="text" name="name" class="form-control" placeholder="Your Name" required
+                                <input type="text" name="name" class="form-control" placeholder="Your Name" value="{{ old('name') }}" required
                                     maxlength="255">
                             </div>
                             <div class="col-md-6">
-                                <input type="email" class="form-control" name="email" placeholder="Your Email" required
+                                <input type="email" class="form-control" name="email" placeholder="Your Email" value="{{ old('email') }}" required
                                     maxlength="255">
                             </div>
                             <div class="col-md-12">
-                                <input type="text" class="form-control" name="subject" placeholder="Subject" required
+                                <input type="text" class="form-control" name="subject" placeholder="Subject" value="{{ old('subject') }}" required
                                     maxlength="255">
                             </div>
                             <div class="col-md-12">
                                 <textarea class="form-control" name="message" rows="6" placeholder="Message"
-                                    required></textarea>
+                                    required maxlength="5000">{{ old('message') }}</textarea>
                             </div>
                             <div class="col-md-12 text-center">
                                 <button type="submit">Send Message</button>

@@ -21,4 +21,4 @@ Route::get('/products', [ProductsController::class, 'index'])->name('products.in
 Route::get('/products/{id}', [ProductsController::class, 'show'])->name('products.show');
 
 Route::get('/contact', [ContactController::class, 'index']);
-Route::post('/send_message', [ContactController::class, 'sendMessage'])->name('send_message');
+Route::post('/send_message', [ContactController::class, 'sendMessage'])->middleware('throttle:5,1')->name('send_message');

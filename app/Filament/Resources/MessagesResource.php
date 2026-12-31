@@ -21,6 +21,11 @@ class MessagesResource extends Resource
     protected static ?string $navigationGroup = 'Contact';
     protected static ?int $navigationSort = 18;
 
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can('messages.view') ?? false;
+    }
+
     public static function form(Form $form): Form
     {
         return $form
@@ -59,11 +64,11 @@ class MessagesResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\DeleteAction::make()->visible(fn() => auth()->user()?->can('message.delete')),
+                Tables\Actions\DeleteAction::make()->visible(fn() => auth()->user()?->can('messages.delete')),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make()->visible(fn() => auth()->user()?->can('message.delete')),
+                    Tables\Actions\DeleteBulkAction::make()->visible(fn() => auth()->user()?->can('messages.delete')),
                 ]),
             ]);
     }

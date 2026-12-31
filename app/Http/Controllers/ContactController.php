@@ -14,10 +14,10 @@ class ContactController extends Controller
     public function sendMessage(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|max:255',
+            'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'subject' => 'required|max:255',
-            'message' => 'required',
+            'subject' => 'required|string|max:255',
+            'message' => 'required|max:5000',
         ]);
 
         try {
