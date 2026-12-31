@@ -355,7 +355,7 @@ build_frontend() {
         
         # Build assets
         timed_progress_bar "${CYAN}Building frontend assets" 7
-        npm run prod --silent >/dev/null 2>&1
+        npm run build --silent >/dev/null 2>&1
         print_message success "Frontend assets built"
     elif command_exists yarn; then
         # Install Yarn dependencies
@@ -365,7 +365,7 @@ build_frontend() {
         
         # Build assets
         timed_progress_bar "${CYAN}Building frontend assets" 7
-        yarn prod --silent >/dev/null 2>&1
+        yarn build --silent >/dev/null 2>&1
         print_message success "Frontend assets built"
     else
         print_message warning "No package manager found (skipping frontend build)"
@@ -384,7 +384,7 @@ handle_database() {
         print_message success "Database connection successful"
         ((TOTAL_STEPS+=2))
         
-        read -p "$(echo -e "${YELLOW}Run database migrations? (y/N): ${NC}")" run_migrations
+        read -p "$(echo -e "${YELLOW}Run migrate:fresh (DROPS ALL TABLES)? (y/N): ${NC}")" run_migrations
         if [[ "$run_migrations" =~ ^[yY]([eE][sS])?$ ]]; then
             timed_progress_bar "${CYAN}Running migrations" 5
             php artisan migrate:fresh --force --no-interaction >/dev/null 2>&1

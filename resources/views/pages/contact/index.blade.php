@@ -28,25 +28,25 @@
 
                 <div class="col-lg-6 col-md-6">
                     <div class="info-item d-flex flex-column justify-content-center align-items-center" data-aos="fade-up">
-                        <i class="<?= $socialLinks[1]->icon ?>"></i>
-                        <h3><?= $socialLinks[1]->title ?></h3>
-                        <p><?= $socialLinks[1]->value ?></p>
+                        <i class="{{ $socialLinks[1]->icon }}"></i>
+                        <h3>{{ $socialLinks[1]->title }}</h3>
+                        <p>{{ $socialLinks[1]->value }}</p>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
                     <div class="info-item d-flex flex-column justify-content-center align-items-center" data-aos="fade-up">
-                        <i class="<?= $socialLinks[2]->icon ?>"></i>
-                        <h3><?= $socialLinks[2]->title ?></h3>
-                        <p><?= $socialLinks[2]->value ?></p>
+                        <i class="{{ $socialLinks[2]->icon }}"></i>
+                        <h3>{{ $socialLinks[2]->title }}</h3>
+                        <p>{{ $socialLinks[2]->value }}</p>
                     </div>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
                     <div class="info-item d-flex flex-column justify-content-center align-items-center" data-aos="fade-up">
-                        <i class="<?= $socialLinks[3]->icon ?>"></i>
-                        <h3><?= $socialLinks[3]->title ?></h3>
-                        <p><?= $socialLinks[3]->value ?></p>
+                        <i class="{{ $socialLinks[3]->icon }}"></i>
+                        <h3>{{ $socialLinks[3]->title }}</h3>
+                        <p>{{ $socialLinks[3]->value }}</p>
                     </div>
                 </div>
 
