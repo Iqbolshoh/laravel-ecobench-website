@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "iqbolshoh/laravel-ecobench-website",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Laravel EcoBench Website: Sam Ecobench company site with a product catalogue and a Filament 3 admin panel.",
+    "keywords": ["laravel", "filament", "company-website", "product-catalogue"],
     "license": "MIT",
     "require": {
         "php": "^8.2",

@@ -1,4 +1,4 @@
-# 🌿 Sam Ecobench — Laravel Company Website
+# 🌿 Laravel EcoBench Website — Sam Ecobench Company Site
 
 ![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=flat-square&logo=php&logoColor=white)
@@ -133,8 +133,8 @@ Every block on the public site — banners, features, about texts, statistics, s
 ### 1️⃣ Clone and install
 
 ```bash
-git clone https://github.com/Iqbolshoh/sam-ecobench.uz.git
-cd sam-ecobench.uz
+git clone https://github.com/Iqbolshoh/laravel-ecobench-website.git
+cd laravel-ecobench-website
 composer install
 npm ci && npm run build
 ```

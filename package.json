@@ -1,4 +1,5 @@
 {
+    "name": "laravel-ecobench-website",
     "private": true,
     "type": "module",
     "scripts": {
