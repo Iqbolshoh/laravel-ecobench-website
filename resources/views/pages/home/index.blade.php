@@ -50,14 +50,14 @@
 
     </section>
 
-    <!-- Biz haqimizda -->
+    <!-- About us -->
     <section id="about" class="section about">
         <div class="container" data-aos="fade-up" data-aos-delay="100">
             <div class="row gy-4">
                 @foreach ($aboutItems as $about)
                     <div class="col-lg-6 order-1 order-lg-2">
                         @if (!empty($about['image']))
-                            <img src="{{ asset('storage/' . $about['image']) }}" class="img-fluid" alt="Biz haqimizda">
+                            <img src="{{ asset('storage/' . $about['image']) }}" class="img-fluid" alt="About us">
                         @endif
                     </div>
                     <div class="col-lg-6 order-2 order-lg-1 content">
