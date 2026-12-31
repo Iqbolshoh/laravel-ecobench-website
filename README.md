@@ -1,62 +1,72 @@
-# 🏢 Sam Ecobench — Laravel Business Website
+# 🌿 Sam Ecobench — Laravel Company Website
 
 ![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Filament](https://img.shields.io/badge/Filament-3-F59E0B?style=flat-square&logo=laravel&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
-![Spatie Permission](https://img.shields.io/badge/Spatie-Permission-1F2937?style=flat-square)
+![MySQL](https://img.shields.io/badge/MySQL-SQLite-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-**Sam Ecobench** is a company website built with **Laravel 12** and a **Filament 3** admin panel. Visitors get a clean, responsive public site: a home page with a hero slider, an about page with live counters, services, a filterable product catalogue, news articles and a contact form. Behind it sits an admin panel where every text, image, product, article and contact detail on the site can be edited, with **roles and permissions** for the people who manage it.
+> 🌱 A company website for an eco-technology business (solar smart benches, solar pillars, green energy) with a product catalogue, news, a contact inbox and a full **Filament 3** admin panel.
 
-![Sam Ecobench home page](./screenshots/home.jpg)
+Every block on the public site — banners, features, about texts, statistics, services, products, news and contact links — is stored in the database and edited from `/admin`. Visitors browse the catalogue, read news and send messages; staff answer them from an inbox with role-based access.
+
+![Home page](./screenshots/home.jpg)
 
 ## 📑 Table of Contents
 
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [How to Use](#-how-to-use)
-- [Getting Started](#️-getting-started)
-- [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Connect with Me](#-connect-with-me)
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [👥 Roles and Demo Accounts](#-roles-and-demo-accounts)
+- [🚀 Getting Started](#-getting-started)
+- [🧪 Tests](#-tests)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
-## 🚀 Features
+## ✨ Features
 
 ### 🌍 Public website
 
-- 🏠 **Home** — hero slider with banners, three feature cards, the "about" block and a services overview.
-- ℹ️ **About** — company story with a bullet list and animated statistics counters.
-- 🛠️ **Services** — service cards plus a "skills" section with progress bars.
-- 🛍️ **Products** — catalogue with an instant category filter (Isotope) and a detail page per product with an image slider.
-- 📰 **News** — paginated articles, a "Latest news" sidebar and a view counter on every article.
-- ✉️ **Contact** — address, e-mail and phone cards, an embedded Google Map and a validated contact form; messages are saved to the database.
-- 🔗 **Contact details from the database** — the top bar, footer and contact page read the e-mail, phone and social links from the `social_links` table, so changing them in the admin updates the whole site.
-- 📱 **Responsive** — Bootstrap 5 layout with a mobile menu, AOS scroll animations and Swiper sliders.
-- 🔎 **SEO basics** — per-page titles and descriptions, Open Graph and Twitter card meta tags.
+- 🏠 **Home** — hero slider, feature cards, an "about" block and a services overview.
+- ℹ️ **About** — company story, bullet points and animated statistics counters.
+- 🛠️ **Services** — service cards and a skills section with progress bars.
+- 🛍️ **Product catalogue** — instant category filter and a detail page with an image slider.
+- 📰 **News** — paginated articles, a "recent news" sidebar and a view counter.
+- ✉️ **Contact form** — validated, rate-limited (5 per minute), keeps your input and shows clear errors; messages land in the admin inbox.
+- 🔗 **Contacts from the database** — top bar, footer and contact page read the e-mail, phone and social links from one table.
+- 📱 **Responsive** — Bootstrap 5, mobile menu, AOS animations and Swiper sliders.
+- 🔎 **SEO basics** — per-page titles, descriptions, Open Graph and Twitter cards.
 
 ### 🛠️ Admin panel (`/admin`)
 
-- 📝 **Content management** — CRUD for banners, features, about blocks and their bullet points, statistics, services, service sections and social links.
-- 🛍️ **Products and categories** — products with a price, category, rich-text description and several images.
-- 📰 **News** — articles with a rich-text editor and an image.
-- 📥 **Message inbox** — messages from the contact form with read/unread status and an unread counter in the sidebar.
-- 🔐 **Roles and permissions** — `superadmin` gets everything; `manager` is view-only by default. Permissions use the `resource.action` format (`news.view`, `product.edit`…) via Spatie Permission.
-- 👤 **Profile and sessions** — edit your own profile and see or revoke active sessions.
+- 📝 **Content management** — banners, features, about blocks, statistics, services, service sections, social links.
+- 🛍️ **Products and categories** — price, category, rich-text description and several images per product.
+- 📰 **News editor** — rich text with image uploads.
+- 📥 **Message inbox** — read/unread status and an unread counter in the sidebar.
+- 🔐 **Roles and permissions** — `resource.action` permissions (`news.view`, `product.edit` …) via Spatie Permission; only users with a role can enter the panel.
+- 👤 **Profile and sessions** — edit your profile, see and revoke active sessions.
+- 🌗 **Light and dark mode** from Filament.
 
-## 👀 Screenshots
+## 📸 Screenshots
+
+### 🌍 Public website
 
 | Home | About |
 | :---: | :---: |
 | ![Home](./screenshots/home.jpg) | ![About](./screenshots/about.jpg) |
 | **Services** | **Products (category filter)** |
 | ![Services](./screenshots/services.jpg) | ![Products](./screenshots/products.jpg) |
-| **Product details** | **News** |
-| ![Product details](./screenshots/product-details.jpg) | ![News](./screenshots/news.jpg) |
-| **News article** | **Contact (message sent)** |
-| ![News article](./screenshots/news-article.jpg) | ![Contact](./screenshots/contact.jpg) |
+| **Product details** | **Product image slider** |
+| ![Product details](./screenshots/product-details.jpg) | ![Product details 2](./screenshots/product-details-2.jpg) |
+| **News** | **News article** |
+| ![News](./screenshots/news.jpg) | ![News article](./screenshots/news-article.jpg) |
+| **Contact** | **404 page** |
+| ![Contact](./screenshots/contact.jpg) | ![Not found](./screenshots/not-found.jpg) |
+| **Contact — validation errors** | **Contact — message sent** |
+| ![Contact errors](./screenshots/contact-error.jpg) | ![Contact success](./screenshots/contact-success.jpg) |
 
 <details>
 <summary>🖼️ Full home page</summary>
@@ -67,107 +77,96 @@
 
 ### 📱 Mobile
 
-| Home | Menu | Products | Product | Contact |
+| Home | Menu | About | Services | Products |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="./screenshots/mobile-home.jpg" alt="Mobile home" width="160"> | <img src="./screenshots/mobile-menu.jpg" alt="Mobile menu" width="160"> | <img src="./screenshots/mobile-products.jpg" alt="Mobile products" width="160"> | <img src="./screenshots/mobile-product.jpg" alt="Mobile product" width="160"> | <img src="./screenshots/mobile-contact.jpg" alt="Mobile contact" width="160"> |
+| <img src="./screenshots/mobile-home.jpg" alt="Mobile home" width="150"> | <img src="./screenshots/mobile-menu.jpg" alt="Mobile menu" width="150"> | <img src="./screenshots/mobile-about.jpg" alt="Mobile about" width="150"> | <img src="./screenshots/mobile-services.jpg" alt="Mobile services" width="150"> | <img src="./screenshots/mobile-products.jpg" alt="Mobile products" width="150"> |
+| **Product** | **News** | **Article** | **Contact** | **Admin** |
+| <img src="./screenshots/mobile-product.jpg" alt="Mobile product" width="150"> | <img src="./screenshots/mobile-news.jpg" alt="Mobile news" width="150"> | <img src="./screenshots/mobile-news-article.jpg" alt="Mobile article" width="150"> | <img src="./screenshots/mobile-contact.jpg" alt="Mobile contact" width="150"> | <img src="./screenshots/mobile-admin-products.jpg" alt="Mobile admin" width="150"> |
 
 ### 🛠️ Admin panel
 
-| Login | Dashboard |
+| Login | Wrong password |
 | :---: | :---: |
-| ![Admin login](./screenshots/admin-login.jpg) | ![Admin dashboard](./screenshots/admin-dashboard.jpg) |
-| **Products** | **Edit product** |
-| ![Admin products](./screenshots/admin-products.jpg) | ![Edit product](./screenshots/admin-product-edit.jpg) |
-| **Edit news article** | **Contact messages** |
-| ![Edit news](./screenshots/admin-news-edit.jpg) | ![Messages](./screenshots/admin-messages.jpg) |
-| **Role permissions** | |
-| ![Role permissions](./screenshots/admin-role-permissions.jpg) | |
+| ![Admin login](./screenshots/admin-login.jpg) | ![Login error](./screenshots/admin-login-error.jpg) |
+| **Dashboard** | **Dashboard (dark mode)** |
+| ![Dashboard](./screenshots/admin-dashboard.jpg) | ![Dashboard dark](./screenshots/admin-dashboard-dark.jpg) |
+| **Banners** | **Edit banner** |
+| ![Banners](./screenshots/admin-banners.jpg) | ![Edit banner](./screenshots/admin-banner-edit.jpg) |
+| **Features** | **About blocks** |
+| ![Features](./screenshots/admin-features.jpg) | ![About](./screenshots/admin-about.jpg) |
+| **Statistics** | **Services** |
+| ![Statistics](./screenshots/admin-statistics.jpg) | ![Services](./screenshots/admin-services.jpg) |
+| **Categories** | **Products** |
+| ![Categories](./screenshots/admin-categories.jpg) | ![Products](./screenshots/admin-products.jpg) |
+| **New product** | **Edit product** |
+| ![New product](./screenshots/admin-product-create.jpg) | ![Edit product](./screenshots/admin-product-edit.jpg) |
+| **News** | **Edit news** |
+| ![News](./screenshots/admin-news.jpg) | ![Edit news](./screenshots/admin-news-edit.jpg) |
+| **Message inbox** | **Social links** |
+| ![Messages](./screenshots/admin-messages.jpg) | ![Social links](./screenshots/admin-social-links.jpg) |
+| **Users** | **Roles** |
+| ![Users](./screenshots/admin-users.jpg) | ![Roles](./screenshots/admin-roles.jpg) |
+| **Role permissions** | **Sessions** |
+| ![Role permissions](./screenshots/admin-role-permissions.jpg) | ![Sessions](./screenshots/admin-sessions.jpg) |
+| **Profile** | **Manager (view-only menu)** |
+| ![Profile](./screenshots/admin-profile.jpg) | ![Manager dashboard](./screenshots/admin-manager-dashboard.jpg) |
+| **Manager — read-only form** | |
+| ![Manager read-only](./screenshots/admin-manager-read-only.jpg) | |
 
-## 🧭 How to Use
+## 👥 Roles and Demo Accounts
 
-1. Open the site and browse **Home → About → Services → News → Products → Contact**.
-2. On **Products**, click a category (App, Product, Branding, Book) to filter the grid, then **Read More** for the details page.
-3. On **Contact**, fill in name, e-mail, subject and message and press **Send Message** — the message lands in the admin inbox.
-4. Go to **`/admin/login`** and sign in with a demo account:
+| Role | E-mail | Password | Access |
+| --- | --- | --- | --- |
+| 👑 `superadmin` | `admin@iqbolshoh.uz` | `IQBOLSHOH` | Everything, including users and roles |
+| 👀 `manager` | `manager@iqbolshoh.uz` | `IQBOLSHOH` | View-only content, profile, sessions, messages |
 
-   | Email | Password | Role |
-   | --- | --- | --- |
-   | `admin@iqbolshoh.uz` | `IQBOLSHOH` | Super Admin — full access |
-   | `manager@iqbolshoh.uz` | `IQBOLSHOH` | Manager — view-only |
+> ⚠️ These accounts come from the seeder. Change the passwords before you deploy.
 
-   > These accounts come from `RolePermissionSeeder` for local demos only. Change the passwords before putting the site online.
+## 🚀 Getting Started
 
-5. Edit any banner, product, article or social link — the public pages change immediately.
-6. Under **Roles**, choose which permissions a role has; under **Users**, create staff accounts and give them a role.
+### ✅ Requirements
 
-### Public routes
+- PHP 8.2+ with `pdo_mysql` or `pdo_sqlite`, `intl`, `gd`
+- Composer 2, Node.js 18+ and npm
+- MySQL / MariaDB, or SQLite for a quick try
 
-| Method | URL | Page |
-| --- | --- | --- |
-| GET | `/` | Home |
-| GET | `/about` | About |
-| GET | `/services` | Services |
-| GET | `/products` | Product catalogue |
-| GET | `/products/{id}` | Product details |
-| GET | `/news` | News list (paginated) |
-| GET | `/news/{id}` | News article |
-| GET | `/contact` | Contact page |
-| POST | `/send_message` | Save a contact message |
-
-## 🛠️ Getting Started
-
-### Requirements
-
-- PHP **8.2 – 8.4** with `pdo_mysql` (or `pdo_sqlite`), `intl`, `gd`, `mbstring`, `zip`
-- Composer
-- Node.js 18+ and npm (to build the Vite assets — the pages need `public/build`)
-- MySQL / MariaDB, or SQLite for a quick start
-
-> The committed `composer.lock` was resolved for PHP up to 8.4. On a newer PHP run `composer update` once.
-
-### 1️⃣ Clone the repository
+### 1️⃣ Clone and install
 
 ```bash
 git clone https://github.com/Iqbolshoh/sam-ecobench.uz.git
 cd sam-ecobench.uz
-```
-
-### 2️⃣ Install dependencies
-
-```bash
 composer install
-npm install
-npm run build
+npm ci && npm run build
 ```
 
-### 3️⃣ Configure the environment
+### 2️⃣ Configure
 
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-The default `.env` uses MySQL with the database `business_website` — create it and set `DB_USERNAME` / `DB_PASSWORD`. For SQLite instead:
+For MySQL create a database and set `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`. For SQLite:
 
 ```env
 DB_CONNECTION=sqlite
-# remove or comment out DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+# comment out DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
 ```
 
 ```bash
-touch database/database.sqlite   # only for SQLite
+touch database/database.sqlite
 ```
 
-### 4️⃣ Create the tables with demo content
+### 3️⃣ Tables, demo content and images
 
 ```bash
 php artisan migrate --seed
 php artisan storage:link
 ```
 
-The seeders fill every section (banners, products with images, news, services, statistics, social links, demo messages) and create the two demo accounts. The demo images live in `storage/app/public`, so `storage:link` is required.
+The demo images live in `storage/app/public`, so `storage:link` is required.
 
-### 5️⃣ Run it
+### 4️⃣ Run
 
 ```bash
 php artisan serve
@@ -175,96 +174,71 @@ php artisan serve
 
 Open <http://localhost:8000> for the site and <http://localhost:8000/admin> for the admin panel.
 
-### ⚡ One-command setup (optional)
+> 💡 `bash optimizer.sh` installs dependencies, builds assets and rebuilds caches in one go. If you answer **yes** to its database question it runs `migrate:fresh`, which **drops every table**.
 
-`optimizer.sh` installs Composer and npm dependencies (without dev packages), builds the assets, rebuilds Laravel's caches and can start the dev server:
+## 🧪 Tests
 
 ```bash
-bash optimizer.sh
+php artisan test
 ```
 
-> ⚠️ If you answer **yes** to the database question it runs `migrate:fresh`, which **drops every table**. Answer **no** on a site with real data.
+Feature tests cover every public page, the contact form (validation, storage, rate limit) and admin access per role. They run on an in-memory SQLite database.
 
-## 📂 Project Structure
+## 🗂 Structure
 
 ```
-sam-ecobench.uz/
 ├── app/
-│   ├── Filament/
-│   │   ├── Pages/                 # Dashboard, Profile
-│   │   └── Resources/             # One admin resource per table (Products, News, Roles, Users…)
+│   ├── Filament/Pages/            # Dashboard, Profile
+│   ├── Filament/Resources/        # One admin resource per table
 │   ├── Http/Controllers/          # Home, About, Service, Products, News, Contact
-│   ├── Models/                    # Banner, Product, ProductImage, News, Message, SocialLink…
-│   └── Providers/
-│       ├── Filament/AdminPanelProvider.php   # /admin panel setup
-│       └── ViewServiceProvider.php           # Shares social links with every page
+│   ├── Models/                    # Banner, Product, ProductImage, News, Message, SocialLink …
+│   └── Providers/                 # Filament panel, shared view data, superadmin gate
 ├── database/
 │   ├── migrations/                # Content tables + Spatie permission tables
-│   └── seeders/                   # Demo content, roles, permissions and users
-├── public/
-│   ├── css/, js/                  # Site styles and scripts
-│   └── vendor/                    # Bootstrap, AOS, Swiper, GLightbox, Isotope, PureCounter
+│   └── seeders/                   # Demo content, roles, permissions, users
+├── public/                        # Site CSS/JS and vendor libraries
 ├── resources/views/
 │   ├── layouts/app.blade.php      # Page shell and meta tags
-│   ├── components/                # header, footer
-│   ├── pages/                     # home, about, services, products, news, contact
-│   └── filament/pages/            # Custom admin pages
+│   ├── components/                # Header, footer
+│   └── pages/                     # home, about, services, products, news, contact
 ├── routes/web.php                 # Public routes
-├── storage/app/public/            # Demo images (banners, products, news…)
-├── screenshots/                   # Images used in this README
-└── optimizer.sh                   # Setup and cache helper
+├── storage/app/public/            # Demo images
+├── tests/Feature/                 # Pages, contact form, admin access
+└── screenshots/                   # Images used in this README
 ```
 
-## 🖥 Technologies Used
+## 🛠 Tech Stack
 
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Filament](https://img.shields.io/badge/Filament-F59E0B?style=for-the-badge&logo=laravel&logoColor=white)
-![Livewire](https://img.shields.io/badge/Livewire-4E56A6?style=for-the-badge&logo=livewire&logoColor=white)
-![Blade](https://img.shields.io/badge/Blade-F05340?style=for-the-badge&logo=laravel&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-
-- **Backend:** Laravel 12, Filament 3 (Livewire), Spatie Laravel Permission
-- **Frontend:** Blade, Bootstrap 5, Bootstrap Icons, AOS, Swiper, GLightbox, Isotope, PureCounter
-- **Database:** MySQL / MariaDB or SQLite
+- ⚙️ **Backend:** Laravel 12, Filament 3 (Livewire), Spatie Laravel Permission
+- 🎨 **Frontend:** Blade, Bootstrap 5, Bootstrap Icons, AOS, Swiper, GLightbox, Isotope, PureCounter, Vite
+- 🗄️ **Database:** MySQL / MariaDB or SQLite
+- 🧪 **Testing:** PHPUnit 11
 
 ## 🤝 Contributing
 
-Contributions are welcome! Some ideas:
+Ideas that would help:
 
-- multi-language content (Uzbek / Russian / English) for every section;
-- an e-mail or Telegram notification when a new contact message arrives;
-- spam protection (rate limit or honeypot) on the contact form;
-- slugs instead of numeric ids in product and news URLs;
-- dashboard widgets with message and news-view statistics;
-- feature tests for the public pages and the contact form.
+- 🌐 multi-language content (Uzbek / Russian / English);
+- 🔔 a Telegram notification for every new contact message;
+- 🔗 slugs instead of numeric ids in product and news URLs;
+- 📊 dashboard widgets for messages and news views.
 
 1. Fork the repository.
 2. Create a branch: `git checkout -b feature/my-idea`.
-3. Commit your changes: `git commit -m "Add my idea"`.
-4. Push the branch and open a pull request.
+3. Commit and push, then open a pull request.
 
-## 📜 License
+## 📄 License
 
-This project is open-source and available under the [MIT License](./LICENSE).
+Released under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
-
-<div align="center">
-
-[![Website](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://iqbolshoh.uz)
-[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
-[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
-[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
-
-</div>
+[![Website](https://img.shields.io/badge/Website-iqbolshoh.uz-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://iqbolshoh.uz)
+[![GitHub](https://img.shields.io/badge/GitHub-iqbolshoh-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-iqbolshoh-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
+[![Telegram](https://img.shields.io/badge/Telegram-+998997799333-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-+998997799333-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
+[![Instagram](https://img.shields.io/badge/Instagram-iqbolshoh.dev-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
+[![X](https://img.shields.io/badge/X-iqbolshoh__dev-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
+[![YouTube](https://img.shields.io/badge/YouTube-iqbolshoh__dev-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
+[![Email](https://img.shields.io/badge/Email-iilhomjonov777@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
